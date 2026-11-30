@@ -2,115 +2,163 @@ schema: hugoblox/author/v1
 slug: me
 is_owner: true
 name:
-  display: Dr. Alex Johnson
-  given: Alex
-  family: Johnson
+  display: Dr. Pedro P. Poblete
+  given: Pedro
+  family: Poblete Rivera
   alternate: ''  # Example: 王伟
   pronunciation: ''  # Example: Wáng Wěi
   pronouns: he/him
 postnominals:
   - PhD
-  - MIEEE
 status:
-  icon: "☕️"
-role: Senior AI Research Scientist
+  icon: "🔭"
+role: Postdoctoral Researcher
 bio: |
-  Alex Johnson is a Senior AI Research Scientist at Meta AI. His research
-  has been published in top conferences like NeurIPS and ICML, with over
-  10,000 citations. Alex is passionate about pushing the boundaries of AI
-  while ensuring ethical development.
+  I am an astrophysicist investigating the formation
+  and dynamical evolution of planetary systems. 
+  My research aims to understand planetary system formation and 
+  evolution by combining numerical simulations and observations. 
+  I specialize in computational astrophysics, using hydrodynamical
+  (SPH), N-body, and radiative transfer simulations to study 
+  protoplanetary and debris discs, planet-disk interactions, 
+  and binary star systems. My work bridges theoretical modeling 
+  with observations from facilities such as ALMA, with recent 
+  interests extending to disk chemistry and the influence of 
+  stellar environments on planet formation.
 
 affiliations:
-  - name: Meta AI
-    url: https://ai.meta.com/
+  - name: Institut de Planétologie et d’Astrophysique de Grenoble
+    url: https://ipag.osug.fr/
 
 links:
   - icon: at-symbol
-    url: mailto:alex.johnson@example.com
+    url: pppoblete94@gmail.com
     label: E-mail Me
-  - icon: brands/x
-    url: https://x.com/example
+
+  # - icon: brands/x
+  #   url: https://x.com/example
+
   - icon: brands/github
-    url: https://github.com/example
-  - icon: brands/linkedin
-    url: https://www.linkedin.com/in/example/
-  - icon: academicons/google-scholar
-    url: https://scholar.google.com/citations?user=example
+    url: https://github.com/PPPoblete
+
+  - icon: academicons/ads
+    url: https://scixplorer.org/search?ads_compat=1&d=general&fq=%7B%21type%3Daqp+v%3D%24fq_property%7D&fq_property=(property%3A%22refereed%22)+AND+(property%3A%22refereed%22)&p=1&p_=0&q=author%3A%22Poblete%2C+Pedro+P.%22&sort=date+desc
+
   - icon: academicons/orcid
-    url: https://orcid.org/0000-0002-1825-0097
+    url: https://orcid.org/0000-0003-0974-8747
+
+  - icon: brands/linkedin
+    url: https://www.linkedin.com/in/pedro-poblete-rivera-275984266
 
 interests:
-  - Large Language Models
-  - Computer Vision
-  - Reinforcement Learning
-  - AI Ethics
+  - Planet Formation
+  - Protoplanetary and Debris Disks
+  - Stellar Multiplicity
+  - Stellar Flybys and Cloud Infall
+  - Computational Astrophysics
+  - Hydrodynamical Simulations
+  - Radiative Transfer
 
 education:
-  - degree: PhD Computer Science
-    institution: Stanford University
-    start: 2015-09-01
-    end: 2019-06-30
+  - degree: PhD in Astrophysics
+    institution: Friedrich-Schiller-Universität Jena
+    start: 2020-02-20
+    end: 2023-12-21
     summary: |
-      Thesis on scaling laws for neural language models. Published 5 papers in NeurIPS and ICML.
+      Debris-disc mass strongly changes the outcomes of interactions with inclined planets.
     button:
-      text: Download dissertation
-      url: /resume.pdf
+      text: Download thesis
+      url: /uploads/phd-thesis.pdf
       icon: hero/arrow-down-tray
-  - degree: MS Computer Science
-    institution: Carnegie Mellon University
-    start: 2013-09-01
-    end: 2015-05-31
-  - degree: BS Computer Science
-    institution: MIT
-    start: 2009-09-01
-    end: 2013-05-31
+
+  - degree: MSc in Astrophysics
+    institution: Pontificia Universidad Católica de Chile
+    start: 2017-08-01
+    end: 2019-11-20
+
+  - degree: BSc in Astronomy
+    institution: Pontificia Universidad Católica de Chile
+    start: 2013-03-01
+    end: 2017-07-31
 
 experience:
-  - role: Senior AI Research Scientist
-    org: Meta AI
-    start: 2020-01-01
+  - role: Postdoctoral Researcher
+    org: Institut de Planétologie et d’Astrophysique de Grenoble
+    start: 2023-12-01
     summary: |
-      Leading research on multimodal AI systems. Contributed to Llama 2 and other open-source models.
-    button:
-      text: View portfolio
-      url: /
-      icon: hero/arrow-down-tray
-  - role: AI Research Intern
-    org: OpenAI
-    start: 2019-06-01
-    end: 2019-12-31
-    summary: |
-      Worked on GPT-3 scaling. Co-authored paper on prompt engineering.
+      Hydrodynamical modeling of planet-forming disks
+      in complex stellar environments.
 
+      Research activities include:
+
+      - Smoothed Particle Hydrodynamics (SPH) simulations
+      - Radiative transfer modeling on-the-fly with hydrodynamical simulations
+      - Infall–disk and stellar flyby–disk interactions
+      - Synthetic observations and comparison with observational data
+      - International scientific collaborations
+
+  - role: Doctoral Researcher
+    org: Friedrich-Schiller-Universität Jena
+    start: 2020-08-20
+    end: 2023-12-21
+    summary: |
+      Numerical modeling of the dynamical evolution of protoplanetary 
+      and debris disks in planetary and multiple stellar systems.
+
+      Research activities include:
+
+      - N-body simulations of planetary systems
+      - Smoothed Particle Hydrodynamics (SPH) simulations
+      - Binary–disk and planet–disk interactions
+      - Planetary migration and orbital dynamics
+      - International scientific collaborations
+      
 skills:
-  - name: Technical Skills
+  - name: Scientific Programming
     items:
+      - label: Linux and HPC
+        level: 5
       - label: Python
         level: 5
-      - label: Machine Learning
+      - label: C
+        level: 4
+      - label: Fortran
+        level: 3
+
+
+  - name: Numerical Modeling
+    items:
+      - label: PHANTOM
         level: 5
-      - label: Cloud Computing
+      - label: MCFOST
+        level: 5
+      - label: REBOUND/REBOUNDx
         level: 4
   - name: Research & Communication
-    items:
-      - label: Academic Writing
-        level: 5
-      - label: Conference Presentations
-        level: 4
-      - label: Grant Proposals
-        level: 4
+    # items:
+    #   - label: Academic Writing
+    #     level: 5
+    #   - label: Conference Presentations
+    #     level: 4
+    #   - label: Grant Proposals
+    #     level: 4
 
 languages:
-  - name: English
+  - name: Spanish
     level: 5
     label: Native
-  - name: Spanish
-    level: 4
-    label: Fluent
 
-awards:
-  - title: Best Paper Award
-    awarder: NeurIPS
-    date: "2022-12-01"
-    summary: Awarded for groundbreaking work on efficient training of large models.
-    icon: hero/trophy
+  - name: English
+    level: 3.75
+    label: Professional
+
+  - name: German
+    level: 1.5
+    label: Basic
+
+# awards:
+#   - title: Best Paper Award
+#     awarder: NeurIPS
+#     date: "2022-12-01"
+#     summary: Awarded for groundbreaking work on efficient training of large models.
+#     icon: hero/trophy

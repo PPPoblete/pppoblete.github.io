@@ -1,0 +1,26 @@
+/* Featured Publications images */
+
+.featured-publications img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain !important;
+    margin: 0 auto;
+}
+
+/* Numbered publication list */
+
+ol.publication-list {
+    list-style-type: decimal;
+    padding-left: 2.5rem;
+}
+
+ol.publication-list > li {
+    display: list-item;
+    margin-bottom: 1.2rem;
+    padding-left: 0.5rem;
+}
+
+ol.publication-list > li::marker {
+    font-weight: 600;
+    content: "[" counter(list-item) "] ";
+}
