@@ -7,9 +7,9 @@ title: 'The HR 8799 debris disk: Shaped by planetary migration and a possible fi
 # If you created a profile for a user (e.g. the default `admin` user at `content/authors/admin/`), 
 # write the username (folder name) here, and it will be replaced with their full name and linked to their profile.
 authors:
-- Pedro P. Poblete
-- Tim D. Pearce
-- Carolina Charalambous
+  - Pedro P. Poblete
+  - Tim D. Pearce
+  - Carolina Charalambous
 
 # Author notes (such as 'Equal Contribution')
 # A YAML list of notes for each author in the above `authors` list
@@ -23,13 +23,11 @@ publishDate: '2026-11-30T11:46:04.462396Z'
 # Publication type.
 # A single CSL publication type but formatted as a YAML list (for Hugo requirements).
 publication_types:
-- article-journal
+  - article-journal
 
 # Publication name and optional abbreviated publication name.
-publication: '*a&a*'
+publication: '*A&A*'
 publication_short: ''
-
-doi: 10.1051/0004-6361/202554802
 
 abstract: ''
 
@@ -37,13 +35,13 @@ abstract: ''
 summary: ''
 
 tags:
-- 'methods: analytical'
-- 'methods: numerical'
-- 'planets and satellites: dynamical evolution and stability'
-- protoplanetary disks
-- planet-disk interactions
-- 'stars: individual: HR 8799'
-- Earth and Planetary Astrophysics
+  - 'methods: analytical'
+  - 'methods: numerical'
+  - 'planets and satellites: dynamical evolution and stability'
+  - protoplanetary disks
+  - planet-disk interactions
+  - 'stars: individual: HR 8799'
+  - Earth and Planetary Astrophysics
 
 # Display this page in a list of Featured pages?
 featured: false
@@ -77,8 +75,9 @@ image:
 #   Otherwise, set `projects: []`.
 projects: []
 links:
-- name: arXiv
-  url: https://arxiv.org/abs/2507.01589
+  - name: arXiv
+    url: https://arxiv.org/abs/2507.01589
+hugoblox:
+  ids:
+    doi: 10.1051/0004-6361/202554802
 ---
-
-Add the **full text** or **supplementary notes** for the publication here using Markdown formatting.

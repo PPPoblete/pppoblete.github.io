@@ -13,10 +13,11 @@ sections:
     sort_by: Date
     sort_ascending: false
     count: 0
+
   design:
-    view: article-grid
+    view: compact
+    columns: 1
     fill_image: false
-    columns: 3
     show_date: true
     show_read_time: false
     show_read_more: false

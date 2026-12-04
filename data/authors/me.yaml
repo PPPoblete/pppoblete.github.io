@@ -123,7 +123,7 @@ skills:
       - label: C
         level: 4
       - label: Fortran
-        level: 3
+        level: 2
 
 
   - name: Numerical Modeling

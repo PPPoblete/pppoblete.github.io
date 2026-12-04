@@ -1,5 +1,5 @@
 ---
-title: 'The protoplanetary disc around HD 169142: circumstellar or circumbinary'
+title: EAS Annual Meeting 2021
 date: '2021-06-28T00:00:00Z'
 event_name: EAS Annual Meeting 2021
 event_url: https://eas.unige.ch/EAS2021/
@@ -14,10 +14,10 @@ event_all_day: true
 authors:
 - me
 tags:
+- Poster
 - HD 169142
 - Protoplanetary Disks
 - Binary Stars
-- Poster
 featured: false
 image:
   caption: ''

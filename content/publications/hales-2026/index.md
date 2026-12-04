@@ -6,17 +6,17 @@ title: Disk Evolution and Planet Formation in the Triple HD 104237 System
 # If you created a profile for a user (e.g. the default `admin` user at `content/authors/admin/`), 
 # write the username (folder name) here, and it will be replaced with their full name and linked to their profile.
 authors:
-- Antonio S. Hales
-- James M. Miley
-- Daniel Ramos
-- Antoine Alaguero
-- Pedro P. Poblete
-- L. Cieza
-- Nicolás Cuello
-- Catherine Dougados
-- Abigail J. Frost
-- Camilo González-Ruilova
-- et al.
+  - Antonio S. Hales
+  - James M. Miley
+  - Daniel Ramos
+  - Antoine Alaguero
+  - Pedro P. Poblete
+  - L. Cieza
+  - Nicolás Cuello
+  - Catherine Dougados
+  - Abigail J. Frost
+  - Camilo González-Ruilova
+  - et al.
 
 # Author notes (such as 'Equal Contribution')
 # A YAML list of notes for each author in the above `authors` list
@@ -30,13 +30,11 @@ publishDate: '2026-11-30T11:46:04.445216Z'
 # Publication type.
 # A single CSL publication type but formatted as a YAML list (for Hugo requirements).
 publication_types:
-- article-journal
+  - article-journal
 
 # Publication name and optional abbreviated publication name.
-publication: '*apj*'
+publication: '*APJ*'
 publication_short: ''
-
-doi: 10.3847/1538-4357/ae93a2
 
 abstract: ''
 
@@ -44,9 +42,9 @@ abstract: ''
 summary: ''
 
 tags:
-- Circumstellar disks
-- Protoplanetary disks
-- Multiple star evolution
+  - Circumstellar disks
+  - Protoplanetary disks
+  - Multiple star evolution
 
 # Display this page in a list of Featured pages?
 featured: false
@@ -79,6 +77,8 @@ image:
 #   E.g. `projects: ['internal-project']` links to `content/project/internal-project/index.md`.
 #   Otherwise, set `projects: []`.
 projects: []
+hugoblox:
+  ids:
+    doi: 10.3847/1538-4357/ae93a2
 ---
 
-Add the **full text** or **supplementary notes** for the publication here using Markdown formatting.

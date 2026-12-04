@@ -6,16 +6,16 @@ title: 'Flybys in protoplanetary discs: I. Gas and dust dynamics'
 # If you created a profile for a user (e.g. the default `admin` user at `content/authors/admin/`), 
 # write the username (folder name) here, and it will be replaced with their full name and linked to their profile.
 authors:
-- Nicolás Cuello
-- Giovanni Dipierro
-- Daniel Mentiplay
-- Daniel J. Price
-- Christophe Pinte
-- Jorge Cuadra
-- Guillaume Laibe
-- François Ménard
-- Pedro P. Poblete
-- Matı́as Montesinos
+  - Nicolás Cuello
+  - Giovanni Dipierro
+  - Daniel Mentiplay
+  - Daniel J. Price
+  - Christophe Pinte
+  - Jorge Cuadra
+  - Guillaume Laibe
+  - François Ménard
+  - Pedro P. Poblete
+  - Matı́as Montesinos
 
 # Author notes (such as 'Equal Contribution')
 # A YAML list of notes for each author in the above `authors` list
@@ -29,13 +29,11 @@ publishDate: '2026-11-30T11:46:04.512575Z'
 # Publication type.
 # A single CSL publication type but formatted as a YAML list (for Hugo requirements).
 publication_types:
-- article-journal
+  - article-journal
 
 # Publication name and optional abbreviated publication name.
-publication: '*mnras*'
+publication: '*MNRAS*'
 publication_short: ''
-
-doi: 10.1093/mnras/sty3325
 
 abstract: ''
 
@@ -43,12 +41,12 @@ abstract: ''
 summary: ''
 
 tags:
-- hydrodynamics
-- 'methods: numerical'
-- 'planets and satellites: formation'
-- protoplanetary discs
-- Astrophysics - Earth and Planetary Astrophysics
-- Astrophysics - Solar and Stellar Astrophysics
+  - hydrodynamics
+  - 'methods: numerical'
+  - 'planets and satellites: formation'
+  - protoplanetary discs
+  - Astrophysics - Earth and Planetary Astrophysics
+  - Astrophysics - Solar and Stellar Astrophysics
 
 # Display this page in a list of Featured pages?
 featured: false
@@ -82,8 +80,9 @@ image:
 #   Otherwise, set `projects: []`.
 projects: []
 links:
-- name: arXiv
-  url: https://arxiv.org/abs/1812.00961
+  - name: arXiv
+    url: https://arxiv.org/abs/1812.00961
+hugoblox:
+  ids:
+    doi: 10.1093/mnras/sty3325
 ---
-
-Add the **full text** or **supplementary notes** for the publication here using Markdown formatting.

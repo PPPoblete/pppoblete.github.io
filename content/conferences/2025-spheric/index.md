@@ -1,11 +1,10 @@
 ---
-title: 'Protoplanetary disc evolution in binary systems: a combined SPH and radiative transfer study'
+title: 19th SPHERIC World Conference
 date: '2025-06-17T00:00:00Z'
 event_name: 19th SPHERIC World Conference
 event_url: https://www.spheric-sph.org/conferences-workshops
 location: Barcelona, Spain
 address:
-  city: Barcelona
   country: Spain
 summary: Talk combining hydrodynamics and radiative transfer to model binary-star disks.
 abstract: The conference provides a forum for advances in smoothed particle hydrodynamics, numerical methods, and their applications.
@@ -15,10 +14,10 @@ event_all_day: true
 authors:
 - me
 tags:
+- Contributed Talk
 - SPH
 - Radiative Transfer
 - Binary Stars
-- Contributed Talk
 featured: false
 image:
   caption: ''

@@ -1,11 +1,10 @@
 ---
-title: Dust dynamics in circumbinary discs for eccentric and inclined binaries
+title: IX Workshop of Planetary Formation (IX Taller de Ciencias Planetarias)
 date: '2018-02-01T00:00:00Z'
 event_name: IX Workshop of Planetary Formation (IX Taller de Ciencias Planetarias)
 event_url: https://unlp.edu.ar/institucional/ix-taller-de-ciencias-planetarias-9480-14480/
 location: La Plata, Argentina
 address:
-  city: La Plata
   country: Argentina
 summary: Talk on dust dynamics in eccentric and inclined binary systems.
 abstract: The meeting promotes exchange among Latin American planetary scientists on Solar System dynamics, exoplanets, planetary
@@ -13,10 +12,10 @@ abstract: The meeting promotes exchange among Latin American planetary scientist
 authors:
 - me
 tags:
+- Contributed Talk
 - Circumbinary Disks
 - Dust Dynamics
 - Planetary Dynamics
-- Contributed Talk
 featured: false
 image:
   caption: ''

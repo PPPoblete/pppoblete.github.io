@@ -7,13 +7,13 @@ title: Fomalhaut b could be massive and sculpting the narrow, eccentric debris d
 # If you created a profile for a user (e.g. the default `admin` user at `content/authors/admin/`), 
 # write the username (folder name) here, and it will be replaced with their full name and linked to their profile.
 authors:
-- Tim D. Pearce
-- Hervé Beust
-- Virginie Faramaz
-- Mark Booth
-- Alexander V. Krivov
-- Torsten Löhne
-- Pedro P. Poblete
+  - Tim D. Pearce
+  - Hervé Beust
+  - Virginie Faramaz
+  - Mark Booth
+  - Alexander V. Krivov
+  - Torsten Löhne
+  - Pedro P. Poblete
 
 # Author notes (such as 'Equal Contribution')
 # A YAML list of notes for each author in the above `authors` list
@@ -27,13 +27,11 @@ publishDate: '2026-11-30T11:46:04.497452Z'
 # Publication type.
 # A single CSL publication type but formatted as a YAML list (for Hugo requirements).
 publication_types:
-- article-journal
+  - article-journal
 
 # Publication name and optional abbreviated publication name.
-publication: '*mnras*'
+publication: '*MNRAS*'
 publication_short: ''
-
-doi: 10.1093/mnras/stab760
 
 abstract: ''
 
@@ -41,10 +39,10 @@ abstract: ''
 summary: ''
 
 tags:
-- planet-disc interactions
-- circumstellar matter
-- 'stars: individual: Fomalhaut'
-- Astrophysics - Earth and Planetary Astrophysics
+  - planet-disc interactions
+  - circumstellar matter
+  - 'stars: individual: Fomalhaut'
+  - Astrophysics - Earth and Planetary Astrophysics
 
 # Display this page in a list of Featured pages?
 featured: false
@@ -78,8 +76,9 @@ image:
 #   Otherwise, set `projects: []`.
 projects: []
 links:
-- name: arXiv
-  url: https://arxiv.org/abs/2103.04977
+  - name: arXiv
+    url: https://arxiv.org/abs/2103.04977
+hugoblox:
+  ids:
+    doi: 10.1093/mnras/stab760
 ---
-
-Add the **full text** or **supplementary notes** for the publication here using Markdown formatting.

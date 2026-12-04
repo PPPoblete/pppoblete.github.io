@@ -6,17 +6,17 @@ title: 'The protoplanetary disc around HD 169142: circumstellar or circumbinary?
 # If you created a profile for a user (e.g. the default `admin` user at `content/authors/admin/`), 
 # write the username (folder name) here, and it will be replaced with their full name and linked to their profile.
 authors:
-- P.~P. Poblete
-- N. Cuello
-- S. Pérez
-- S. Marino
-- J. Calcino
-- E. Macı́as
-- Á. Ribas
-- A. Zurlo
-- J. Cuadra
-- M. Montesinos
-- et al.
+  - P.~P. Poblete
+  - N. Cuello
+  - S. Pérez
+  - S. Marino
+  - J. Calcino
+  - E. Macı́as
+  - Á. Ribas
+  - A. Zurlo
+  - J. Cuadra
+  - M. Montesinos
+  - et al.
 
 # Author notes (such as 'Equal Contribution')
 # A YAML list of notes for each author in the above `authors` list
@@ -30,13 +30,11 @@ publishDate: '2026-11-30T11:46:04.487347Z'
 # Publication type.
 # A single CSL publication type but formatted as a YAML list (for Hugo requirements).
 publication_types:
-- article-journal
+  - article-journal
 
 # Publication name and optional abbreviated publication name.
-publication: '*mnras*'
+publication: '*MNRAS*'
 publication_short: ''
-
-doi: 10.1093/mnras/stab3474
 
 abstract: ''
 
@@ -44,14 +42,14 @@ abstract: ''
 summary: ''
 
 tags:
-- hydrodynamics
-- 'methods: numerical'
-- planet-disc interactions
-- protoplanetary discs
-- 'binaries: close'
-- 'stars: individual: HD 169142'
-- Astrophysics - Earth and Planetary Astrophysics
-- Astrophysics - Solar and Stellar Astrophysics
+  - hydrodynamics
+  - 'methods: numerical'
+  - planet-disc interactions
+  - protoplanetary discs
+  - 'binaries: close'
+  - 'stars: individual: HD 169142'
+  - Astrophysics - Earth and Planetary Astrophysics
+  - Astrophysics - Solar and Stellar Astrophysics
 
 # Display this page in a list of Featured pages?
 featured: false
@@ -85,8 +83,9 @@ image:
 #   Otherwise, set `projects: []`.
 projects: []
 links:
-- name: arXiv
-  url: https://arxiv.org/abs/2111.13741
+  - name: arXiv
+    url: https://arxiv.org/abs/2111.13741
+hugoblox:
+  ids:
+    doi: 10.1093/mnras/stab3474
 ---
-
-Add the **full text** or **supplementary notes** for the publication here using Markdown formatting.

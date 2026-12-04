@@ -1,0 +1,581 @@
+
+========== article-grid--end.html ==========
+  </div>
+</div>
+
+========== article-grid.html ==========
+{{- partial "views/card.html" . -}}
+
+========== article-grid--start.html ==========
+{{ $columns := .config.columns | default 2 }}
+{{ $len := .config.len | default 2 }}
+{{/* NOTE: dynamic `md:grid-cols-{{$columns}}` class requires Tailwind exception */}}
+<div class="container px-8 mx-auto xl:px-5 py-5 lg:py-8 {{ if eq $len 1 }}max-w-[500px] justify-center{{else}}max-w-screen-lg {{end}}">
+  <div class="grid gap-10 md:grid-cols-{{$columns}} lg:gap-10">
+
+========== card--end.html ==========
+</div>
+
+========== card.html ==========
+{{ $item := .item }}
+
+{{ $link := $item.RelPermalink }}
+{{ $target := "" }}
+{{ if $item.Params.external_link }}
+  {{ $link = $item.Params.external_link }}
+  {{ $target = "target=\"_blank\" rel=\"noopener\"" }}
+{{ end }}
+
+{{ $resource := partial "functions/get_featured_image.html" $item }}
+{{ $anchor := "Center" }}
+{{ if and $item.Params.image (reflect.IsMap $item.Params.image) }}
+  {{ $anchor = $item.Params.image.focal_point | default "Center" }}
+{{ end }}
+{{ $fill_image := .config.fill_image | default true }}
+{{ $showDate := .config.show_date | default true }}
+{{ $showReadTime := .config.show_read_time | default true }}
+{{ $showReadMore := .config.show_read_more | default true }}
+{{ $hasMeta := or $showDate $showReadTime $showReadMore }}
+{{ $index := .index }}
+{{ $isEvent := eq $item.Type "events" }}
+{{ $event_dates := "" }}
+{{ if $isEvent }}
+{{ $event_dates = partial "functions/get_event_dates" $item }}
+{{ end }}
+
+<div class="group bg-white/90 dark:bg-zinc-900/90 backdrop-blur-sm rounded-2xl ring-1 ring-zinc-900/5 dark:ring-white/10 shadow-lg overflow-hidden transition-all duration-300 ease-out hover:shadow-xl hover:shadow-primary-500/10 hover:-translate-y-2 focus-within:ring-2 focus-within:ring-primary-500/50" role="article" aria-labelledby="card-title-{{ $item.File.UniqueID }}">
+    <!-- Image Section -->
+    <div class="relative overflow-hidden aspect-[16/9] bg-gradient-to-br from-zinc-100 to-zinc-200 dark:from-zinc-800 dark:to-zinc-900">
+      {{ with $item.Params.content_meta }}
+        {{ if .trending }}
+          <div class="absolute top-3 right-3 z-10 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-black/55 backdrop-blur-sm text-white shadow-sm">
+            <span>{{ i18n "trending" | default "Trending" }}</span>
+            <span aria-hidden="true">🔥</span>
+          </div>
+        {{ end }}
+      {{ end }}
+      {{ with $resource }}
+        {{/*
+          Image processing gate:
+          - reflect.IsImageResourceProcessable → false for SVG (not processable by Hugo).
+          - GIF: processable by Hugo but we skip to preserve animation frames.
+        */}}
+        {{ $canProcess := and (reflect.IsImageResourceProcessable .) (ne .MediaType.SubType "gif") }}
+        {{ if not $canProcess }}
+          <a href="{{ $link }}" {{ $target | safeHTMLAttr }} class="block">
+            <img class="w-full h-full transition-transform duration-500 ease-out group-hover:scale-105 {{ if $fill_image }}object-fill{{ else }}object-contain{{ end }}"
+                 src="{{ .RelPermalink }}"
+                 loading="lazy"
+                 decoding="async"
+                 {{ if eq $index 0 }}fetchpriority="high"{{ end }}
+                 style="position: absolute; height: 100%; width: 100%; inset: 0px; color: transparent;"
+                 alt="{{ $item.Title | plainify }} featured image">
+          </a>
+        {{ else }}
+          {{ $original_image := "" }}
+          {{ if $fill_image }}
+            {{ $original_image = .Fill (printf "800x450 %s" $anchor) }}
+          {{ else }}
+            {{ $original_image = .Fit (printf "800x450 %s" $anchor) }}
+          {{ end }}
+          {{ $responsive := partial "functions/process_responsive_image.html" (dict 
+              "image" $original_image 
+              "mode" "responsive"
+              "sizes" (slice 400 600 800)
+              "formats" (slice "avif" "webp" "jpg")
+          ) }}
+          <a href="{{ $link }}" {{ $target | safeHTMLAttr }} class="block">
+            <img class="w-full h-full transition-transform duration-500 ease-out group-hover:scale-105 {{ if $fill_image }}object-fill{{ else }}object-contain{{ end }}" 
+                 srcset="{{ $responsive.srcset }}"
+                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                 src="{{ $responsive.fallback.RelPermalink }}" 
+                 width="{{ $original_image.Width }}" 
+                 height="{{ $original_image.Height }}"
+                 loading="lazy" 
+                 decoding="async"
+                 {{ if eq $index 0 }}fetchpriority="high"{{ end }}
+                 style="position: absolute; height: 100%; width: 100%; inset: 0px; color: transparent;"
+                 alt="{{ $item.Title | plainify }} featured image">
+          </a>
+        {{ end }}
+      {{ else }}
+        <!-- Fallback gradient using theme colors - make clickable for consistency -->
+        <a href="{{ $link }}" {{ $target | safeHTMLAttr }} class="block w-full h-full">
+          <div class="w-full h-full bg-gradient-to-br from-primary-600/40 via-secondary-600/30 to-primary-800/50 flex items-center justify-center transition-all duration-300 group-hover:from-primary-500/50 group-hover:via-secondary-500/40 group-hover:to-primary-700/60">
+            <div class="w-16 h-16 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+              <svg class="w-8 h-8 text-white/40" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z" clip-rule="evenodd"/>
+              </svg>
+            </div>
+          </div>
+        </a>
+      {{end}}
+      
+      <!-- Subtle overlay for better text contrast (allow clicks to pass through) -->
+      <div class="absolute inset-0 pointer-events-none bg-gradient-to-t from-black/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+    </div>
+
+    <!-- Content Section -->
+    <div class="p-8 space-y-4">
+      {{ with $item.Params.content_meta }}
+        {{ if or .content_type .difficulty }}
+        <div class="flex items-center gap-x-4">
+          {{ with .content_type }}
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-primary-100 text-primary-800 dark:bg-primary-900/40 dark:text-primary-300">
+            {{ . }}
+          </span>
+          {{ end }}
+          {{ with .difficulty }}
+          <span class="text-sm font-medium text-zinc-600 dark:text-zinc-400">{{ i18n "difficulty" }}: {{ . }}</span>
+          {{ end }}
+        </div>
+        {{ end }}
+      {{ end }}
+
+      {{ if and $item.Params.tags (gt (len $item.Params.tags) 0) }}
+      <div class="flex items-center gap-2">
+        {{ with index ($item.GetTerms "tags") 0 }}
+        <a href="{{ .RelPermalink }}">
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-primary-100 text-primary-800 dark:bg-primary-900/40 dark:text-primary-300">
+            {{ .Page.LinkTitle }}
+          </span>
+        </a>
+        {{ end }}
+      </div>
+      {{ end }}
+
+      <h3 id="card-title-{{ $item.File.UniqueID }}" class="text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors duration-200 leading-tight">
+        <a href="{{ $link }}" {{ $target | safeHTMLAttr }} class="hover:underline">
+          {{ $item.Title }}
+          {{ if $item.Params.external_link }}
+            {{ partial "functions/get_icon" (dict "name" "arrow-top-right-on-square" "attributes" "style=\"height: 1em;\" class=\"inline-flex h-4 w-4 ml-1 align-text-top\"") }}
+          {{ end }}
+        </a>
+      </h3>
+      
+      <p class="text-zinc-600 dark:text-zinc-400 text-base leading-relaxed line-clamp-3">
+        {{ (partial "functions/get_summary" $item) | plainify | htmlUnescape | truncate 180 }}
+      </p>
+
+      {{ with $item.Params.content_meta.prerequisites }}
+        {{ $max := 2 }}
+        {{ $count := len . }}
+        <div class="flex items-center gap-2 pt-1 text-sm text-zinc-600 dark:text-zinc-400">
+          <span class="opacity-80">{{ i18n "prerequisites" }}:</span>
+          {{ range (first $max .) }}
+            <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-zinc-100 text-zinc-800 dark:bg-zinc-800 dark:text-zinc-300">{{ . }}</span>
+          {{ end }}
+          {{ if gt $count $max }}
+            <span class="text-[11px] opacity-70">+{{ sub $count $max }}</span>
+          {{ end }}
+        </div>
+      {{ end }}
+
+      <!-- Metadata section -->
+      {{ if $hasMeta }}
+      <div class="pt-3 border-t border-zinc-100 dark:border-zinc-800">
+        <div class="flex items-center gap-3 text-xs text-zinc-500 dark:text-zinc-500 flex-wrap mb-3">
+          {{ if $item.Params.authors }}
+          <div class="flex items-center gap-2 min-w-0">
+            {{ $slug := index $item.Params.authors 0 | urlize }}
+            {{ $profile := partial "functions/get_author_profile" $slug }}
+            {{ $avatar := $profile.avatar }}
+            <div class="relative h-6 w-6 flex-shrink-0">
+              {{ if $avatar }}
+                {{ $avatar_48 := $avatar.Process "Fill 48x48 Center webp" }}
+                <img alt="avatar" class="rounded-full object-cover" src="{{$avatar_48.RelPermalink}}" width="24" height="24" loading="lazy" decoding="async" />
+              {{ else }}
+                <div class="w-6 h-6 bg-gray-100 dark:bg-gray-700 rounded-full flex items-center justify-center">
+                  {{ partial "functions/get_icon" (dict "name" "hero/user" "attributes" "class=\"w-4 h-4 text-gray-500 dark:text-gray-400\"") }}
+                </div>
+              {{ end }}
+            </div>
+            <span class="truncate max-w-[9rem] text-sm">{{ $profile.title }}</span>
+          </div>
+          <span class="opacity-40">•</span>
+          {{ end }}
+          {{ if $showDate }}
+            {{ if $isEvent }}
+            <span class="hidden sm:inline whitespace-nowrap">{{ $event_dates }}</span>
+            {{ else }}
+            <time class="hidden sm:inline whitespace-nowrap" datetime="{{ $item.Date.Format "2006-01-02" }}">
+              {{ $item.Date | time.Format (site.Params.hugoblox.locale.date_format | default "Jan 2, 2006") }}
+            </time>
+            {{ end }}
+          {{ end }}
+          {{ if and $showDate $showReadTime }}
+            <span class="hidden sm:inline opacity-40">•</span>
+          {{ end }}
+          {{ if $showReadTime }}
+            {{ $content := $item.Content | plainify }}
+            {{ $words := len (split $content " ") }}
+            {{ $readTime := div $words 200 }}
+            {{ if lt $readTime 1 }}{{ $readTime = 1 }}{{ end }}
+            <span class="hidden sm:inline whitespace-nowrap">{{ $readTime }} {{ i18n "minute_read" }}</span>
+          {{ end }}
+        </div>
+        
+        <!-- Read More with arrow - properly separated -->
+        {{ if $showReadMore }}
+        <div class="pt-2 border-t border-zinc-200/50 dark:border-zinc-700/50">
+          <a href="{{ $link }}" {{ $target | safeHTMLAttr }} class="inline-flex items-center gap-2 text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 font-medium text-sm transition-all duration-300 group/link">
+            <span>{{ i18n "read_more" | default "Read more" }}</span>
+            <svg class="w-4 h-4 transition-transform group-hover/link:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+            </svg>
+          </a>
+        </div>
+        {{ end }}
+      </div>
+      {{ end }}
+      
+      <!-- Optional AI metadata -->
+      {{ if $item.Params.ai_insights }}
+        <div class="flex items-center gap-2 pt-2 text-xs text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-950/30 rounded-lg px-3 py-2">
+          <svg class="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          <span class="font-medium">{{ i18n "ai_insight" }}:</span>
+          <span class="text-zinc-600 dark:text-zinc-400">{{ $item.Params.ai_insights }}</span>
+        </div>
+      {{ end }}
+    </div>
+</div>
+========== card--start.html ==========
+<div class="container max-w-[65ch] mx-auto grid grid-cols-1 gap-6 my-5">
+
+========== citation--end.html ==========
+</div>
+</div>
+
+========== citation.html ==========
+{{ $item := .item }}
+{{ $year_value := $item.Params.event_start | default $item.Date }}
+{{ $year := (time $year_value).Format "2006" }}
+{{ $has_attachments := partial "functions/has_attachments" $item }}
+
+<div class="pub-list-item view-citation" style="margin-bottom: 1rem">
+  <i class="far fa-file-alt pub-icon" aria-hidden="true"></i>
+
+  {{/* APA Style */}}
+  {{ if eq (site.Params.hugoblox.content.citations.style | default "apa") "apa" }}
+
+  <span class="article-metadata li-cite-author">
+    {{ partial "page_metadata_authors" $item }}
+  </span>
+  ({{- $year -}}).
+  <a href="{{ $item.RelPermalink }}" class="underline">{{ $item.Title }}</a>.
+  {{ if $item.Params.publication_short }}
+    {{- $item.Params.publication_short | markdownify -}}.
+  {{ else if $item.Params.publication }}
+    {{- $item.Params.publication | markdownify -}}.
+  {{ end }}
+
+  {{ if $has_attachments }}
+  <div class="flex flex-wrap space-x-3">
+    {{ partial "page_links" (dict "page" $item "is_list" 1) }}
+  </div>
+  {{ end }}
+
+  {{/* MLA Style */}}
+  {{ else }}
+
+  <span class="article-metadata li-cite-author">
+    {{ partial "page_metadata_authors" $item }}.
+  </span>
+  <a href="{{ $item.RelPermalink }}">{{ $item.Title }}</a>.
+  {{ if $item.Params.publication_short }}
+    {{- $item.Params.publication_short | markdownify -}},
+  {{ else if $item.Params.publication }}
+    {{- $item.Params.publication | markdownify -}},
+  {{ end }}
+  {{- $year -}}.
+
+  {{ if $has_attachments }}
+  <div class="flex flex-wrap space-x-3">
+    {{ partial "page_links" (dict "page" $item "is_list" 1) }}
+  </div>
+  {{ end }}
+
+  {{ end }}
+</div>
+
+========== citation--start.html ==========
+{{/* Left alignment / width is set so that multiple blocks with this view & variable length content all left align. */}}
+<div class="mt-16 sm:mt-20 container max-w-3xl w-full">
+  <div class="flex flex-col space-y-3">
+
+========== date-title-summary--end.html ==========
+</div>
+</div>
+
+========== date-title-summary.html ==========
+{{ $item := .item }}
+{{ $page := .page }}
+{{ $summary := partial "functions/get_summary" $item }}
+{{ $summary =  $summary | page.RenderString }}
+{{ $displayDate := .item.Params.event_start | default .item.Date }}
+<article class="md:grid md:grid-cols-4 md:items-baseline">
+  <div class="md:col-span-3 group relative flex flex-col items-start">
+    <h2 class="text-base font-semibold tracking-tight text-zinc-800 dark:text-zinc-100">
+      <div
+        class="absolute -inset-x-4 -inset-y-6 z-0 scale-95 bg-zinc-50 opacity-0 transition group-hover:scale-100 group-hover:opacity-100 dark:bg-zinc-800/50 sm:-inset-x-6 sm:rounded-2xl"></div>
+      <a href="{{$item.RelPermalink}}"><span
+        class="absolute -inset-x-4 -inset-y-6 z-20 sm:-inset-x-6 sm:rounded-2xl"></span><span class="relative z-10">{{$item.Title}}</span></a>
+    </h2>
+    <time
+      class="md:hidden relative z-10 order-first mb-3 flex items-center text-sm text-zinc-400 dark:text-zinc-500 pl-1"
+      datetime="{{ time.Format "2006-01-02" $displayDate }}">
+      {{ time.Format (site.Params.hugoblox.locale.date_format | default ":date_long") $displayDate }}
+    </time>
+    <p class="relative z-10 mt-2 text-sm text-zinc-600 dark:text-zinc-400 line-clamp-3">{{$summary}}</p>
+    <div aria-hidden="true" class="relative z-10 mt-4 flex items-center text-sm font-medium text-primary-500">
+    {{ T "read_more" | default "Read more" }}
+      <svg aria-hidden="true" class="ml-1 h-4 w-4 stroke-current" fill="none" viewBox="0 0 16 16">
+        <path d="M6.75 5.75 9.25 8l-2.5 2.25" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+      </svg>
+    </div>
+  </div>
+  <time
+    class="mt-1 hidden md:block relative z-10 order-first mb-3 flex items-center text-sm text-zinc-400 dark:text-zinc-500"
+    datetime="{{ time.Format "2006-01-02" $displayDate }}">{{ time.Format (site.Params.hugoblox.locale.date_format | default ":date_long") $displayDate }}
+  </time>
+</article>
+
+========== date-title-summary--start.html ==========
+<div class="mt-16 sm:mt-20 w-fit">
+  <div class="flex max-w-3xl flex-col space-y-16">
+
+========== slides-gallery--end.html ==========
+  </div>
+</div>
+
+========== slides-gallery.html ==========
+{{/* Hugo Blox Slides Gallery View - Optimized for slide deck presentations */}}
+{{/* Features: 16:9 aspect ratio, play button overlay, slide count, tags, featured badge */}}
+
+{{ $item := .item }}
+{{ $link := $item.RelPermalink }}
+{{ $html_format := $item.OutputFormats.Get "HTML" }}
+{{ if not $html_format }}
+  {{ $html_format = $item.OutputFormats.Get "html" }}
+{{ end }}
+{{ with $html_format }}
+  {{ $link = .RelPermalink }}
+{{ end }}
+{{ $present_link := $link }}
+{{ $present_format := $item.OutputFormats.Get "present" }}
+{{ if not $present_format }}
+  {{ $present_format = $item.OutputFormats.Get "Present" }}
+{{ end }}
+{{ with $present_format }}
+  {{ $present_link = .RelPermalink }}
+{{ end }}
+{{ $resource := partial "functions/get_featured_image.html" $item }}
+{{ $index := .index }}
+{{ $featured_label := i18n "featured" | default "Featured" }}
+{{ $details_label := i18n "details" | default "Details" }}
+{{ $present_label := i18n "present_slides" | default "Present" }}
+{{ $present_fullscreen_label := i18n "present_fullscreen" | default "Present (fullscreen)" }}
+{{ $slides_label := i18n "slides" | default "Slides" }}
+
+{{/* Check if featured/pinned */}}
+{{ $isFeatured := or $item.Params.featured $item.Params.pinned }}
+
+{{/* Calculate slide count by counting "---" separators in content */}}
+{{ $content := $item.RawContent }}
+{{ $slideCount := 1 }}
+{{ $separators := findRE "(?m)^---$" $content }}
+{{ if $separators }}
+  {{ $slideCount = add (len $separators) 1 }}
+  {{/* Subtract 1 for front matter separator if content starts with --- */}}
+  {{ if hasPrefix $content "---" }}
+    {{ $slideCount = sub $slideCount 1 }}
+  {{ end }}
+{{ end }}
+
+{{/* Get summary - use description from front matter or truncate content */}}
+{{ $summary := $item.Description | default $item.Summary | default "" }}
+{{ $summary = $summary | plainify | truncate 160 }}
+
+<article class="group relative flex flex-col bg-white dark:bg-zinc-900 rounded-xl shadow-sm ring-1 ring-zinc-900/5 dark:ring-white/10 overflow-hidden transition-all duration-300 hover:shadow-lg hover:shadow-primary-500/10 hover:-translate-y-1{{ if $isFeatured }} ring-2 ring-primary-500/50{{ end }}">
+  {{/* Featured Badge */}}
+  {{ if $isFeatured }}
+  <div class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-full text-xs font-semibold bg-primary-500 text-white flex items-center gap-1.5 shadow-lg">
+    <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
+      <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+    </svg>
+    {{ $featured_label }}
+  </div>
+  {{ end }}
+
+  {{/* Slide Preview Image - 16:9 aspect ratio */}}
+  <a href="{{ $present_link }}" target="_blank" rel="noopener" class="block relative aspect-video bg-gradient-to-br from-zinc-100 to-zinc-200 dark:from-zinc-800 dark:to-zinc-900 overflow-hidden" aria-label="{{ printf "%s %s" $present_fullscreen_label ($item.Title | plainify) }}">
+    {{ with $resource }}
+      {{/* reflect.IsImageResourceProcessable → false for SVG; GIF skipped to preserve animation */}}
+      {{ $canProcess := and (reflect.IsImageResourceProcessable .) (ne .MediaType.SubType "gif") }}
+      {{ if not $canProcess }}
+        <img
+          class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          src="{{ .RelPermalink }}"
+          loading="lazy"
+          decoding="async"
+          alt="{{ $item.Title | plainify }}">
+      {{ else }}
+        {{ $image := .Fill "800x450 Center" }}
+        {{ $responsive := partial "functions/process_responsive_image.html" (dict
+            "image" $image
+            "mode" "responsive"
+            "sizes" (slice 400 600 800)
+            "formats" (slice "avif" "webp" "jpg")
+        ) }}
+        <img
+          class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          srcset="{{ $responsive.srcset }}"
+          sizes="(max-width: 768px) 100vw, 50vw"
+          src="{{ $responsive.fallback.RelPermalink }}"
+          width="{{ $image.Width }}"
+          height="{{ $image.Height }}"
+          loading="lazy"
+          decoding="async"
+          {{ if eq $index 0 }}fetchpriority="high"{{ end }}
+          alt="{{ $item.Title | plainify }}">
+      {{ end }}
+    {{ else }}
+      {{/* Fallback: Decorative gradient with slide icon - smaller, cleaner */}}
+      <div class="w-full h-full bg-gradient-to-br from-primary-500/10 via-secondary-500/10 to-primary-700/15 dark:from-primary-600/20 dark:via-secondary-600/15 dark:to-primary-800/25 flex items-center justify-center">
+        <div class="text-center px-4">
+          <svg class="w-8 h-8 mx-auto text-primary-500/40 dark:text-primary-400/40" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5m.75-9l3-3 2.148 2.148A12.061 12.061 0 0116.5 7.605" />
+          </svg>
+        </div>
+      </div>
+    {{ end }}
+    
+    {{/* Play button overlay on hover */}}
+    <div class="absolute inset-0 flex items-center justify-center bg-black/0 group-hover:bg-black/30 transition-all duration-300">
+      <div class="w-14 h-14 rounded-full bg-white/90 dark:bg-zinc-900/90 flex items-center justify-center opacity-0 group-hover:opacity-100 transform scale-75 group-hover:scale-100 transition-all duration-300 shadow-lg">
+        <svg class="w-6 h-6 text-primary-600 dark:text-primary-400 ml-1" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M8 5v14l11-7z"/>
+        </svg>
+      </div>
+    </div>
+    
+    {{/* Slide count badge */}}
+    {{ if gt $slideCount 1 }}
+    <div class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full text-xs font-medium bg-black/60 backdrop-blur-sm text-white">
+      {{ $slideCount }} {{ $slides_label | lower }}
+    </div>
+    {{ end }}
+  </a>
+  
+  {{/* Content Section */}}
+  <div class="flex flex-col flex-1 p-5">
+    {{/* Tags */}}
+    {{ if $item.Params.tags }}
+    <div class="flex flex-wrap gap-2 mb-3">
+      {{ range first 3 $item.Params.tags }}
+      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary-100 text-primary-800 dark:bg-primary-900/40 dark:text-primary-300">
+        {{ . }}
+      </span>
+      {{ end }}
+      {{ if gt (len $item.Params.tags) 3 }}
+      <span class="text-xs text-zinc-500 dark:text-zinc-400">+{{ sub (len $item.Params.tags) 3 }}</span>
+      {{ end }}
+    </div>
+    {{ end }}
+
+    {{ $authors := slice }}
+    {{ with $item.Params.authors }}
+      {{ if reflect.IsSlice . }}
+        {{ $authors = . }}
+      {{ else }}
+        {{ $authors = slice . }}
+      {{ end }}
+    {{ end }}
+    {{ if gt (len $authors) 0 }}
+    {{ $author := index $authors 0 }}
+    {{ $profile := partial "functions/get_author_profile" $author }}
+    {{ $avatar := $profile.avatar }}
+    {{ $authorName := $author }}
+    {{ if $profile.has_data }}
+      {{ $authorName = $profile.title }}
+    {{ end }}
+    <div class="flex items-center gap-2 mb-2 text-xs text-zinc-500 dark:text-zinc-400">
+      <div class="relative h-6 w-6 flex-shrink-0">
+        {{ if $avatar }}
+          {{ $avatar_48 := $avatar.Process "Fill 48x48 Center webp" }}
+          <img alt="{{ $authorName }}" class="rounded-full object-cover" src="{{ $avatar_48.RelPermalink }}" width="24" height="24" loading="lazy" decoding="async" />
+        {{ else }}
+          <div class="w-6 h-6 bg-zinc-100 dark:bg-zinc-800 rounded-full flex items-center justify-center">
+            {{ partial "functions/get_icon" (dict "name" "hero/user" "attributes" "class=\"w-4 h-4 text-zinc-500 dark:text-zinc-400\"") }}
+          </div>
+        {{ end }}
+      </div>
+      <span class="truncate max-w-[10rem]">{{ $authorName }}</span>
+    </div>
+    {{ end }}
+    
+    {{/* Title */}}
+    <h3 class="text-lg font-semibold text-zinc-900 dark:text-zinc-100 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors line-clamp-2 mb-2">
+      <a href="{{ $link }}">{{ $item.Title }}</a>
+    </h3>
+    
+    {{/* Summary */}}
+    <p class="text-sm text-zinc-600 dark:text-zinc-400 line-clamp-3 min-h-[3.75rem] mb-3 flex-1">{{ if $summary }}{{ $summary }}{{ else }}&nbsp;{{ end }}</p>
+    
+    {{/* Footer: Venue, Year, Details + Present Links */}}
+    <div class="flex items-center justify-between pt-3 border-t border-zinc-100 dark:border-zinc-800 mt-auto">
+      <div class="flex items-center gap-2 text-xs text-zinc-500 dark:text-zinc-500">
+        {{ with $item.Params.venue }}
+        <span class="truncate max-w-[120px]" title="{{ . }}">{{ . }}</span>
+        <span class="text-zinc-300 dark:text-zinc-600">·</span>
+        {{ end }}
+        <time datetime="{{ $item.Date.Format "2006-01-02" }}">
+          {{ $item.Date.Format "2006" }}
+        </time>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="{{ $link }}" class="inline-flex items-center gap-1 text-xs font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">
+          <span>{{ $details_label }}</span>
+        </a>
+        <a href="{{ $present_link }}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-xs font-medium text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 transition-colors">
+          <span>{{ $present_label }}</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</article>
+
+========== slides-gallery--start.html ==========
+{{ $columns := .config.columns | default 2 }}
+{{ $len := .config.len | default 1 }}
+{{/* Grid layout optimized for slide deck previews - 16:9 aspect ratio cards */}}
+<div class="container px-4 sm:px-6 mx-auto max-w-6xl py-8">
+  <div class="grid gap-6 sm:gap-8 {{ if eq $columns 1 }}max-w-xl mx-auto{{ else if eq $columns 2 }}grid-cols-1 md:grid-cols-2{{ else }}grid-cols-1 md:grid-cols-2 lg:grid-cols-3{{ end }}">
+{{/* Hugo Blox Kit content preview renderer */}}
+
+{{ $page := .page }}
+{{ $item := .item }}
+{{ $view := lower .view | default "card" }}
+{{ $fragment := .fragment | default "body" }}
+{{ $view_dtype :=  printf "%T" $view }}
+{{ $index := .index }}
+{{ $html := "" }}
+
+{{ if not (templates.Exists (printf "_partials/views/%s.html" $view)) }}
+  {{/* Fallback to card view */}}
+  {{ warnf "Failed to locate view at `_partials/views/%s.html`. Check you specified a supported `view` in `%s`" $view $page.File.Path }}
+  {{ $view = "card" }}
+{{ end }}
+
+{{ if eq $fragment "body" }}
+  {{ $html = (partial (printf "views/%s" $view) (dict "page" $page "item" $item "index" $index "config" (.config | default dict))) }}
+{{ else }}
+  {{ $html = (partial (printf "views/%s--%s" $view $fragment) (dict "page" $page "item" $item "index" $index "config" (.config | default dict))) }}
+{{ end }}
+
+{{ return $html }}

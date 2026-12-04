@@ -1,11 +1,10 @@
 ---
-title: Dusty dynamics in circumbinary discs
+title: Summer Protoplanetary Disk Workshop (SPPD2019)
 date: '2019-01-29T00:00:00Z'
 event_name: Summer Protoplanetary Disk Workshop (SPPD2019)
 event_url: https://www.eso.org/sci/meetings/2019/sppd2019.html
 location: ESO, Vitacura, Chile
 address:
-  city: Vitacura
   country: Chile
 summary: Talk on dust dynamics in circumbinary disks.
 abstract: The workshop connects disk researchers in Chile to discuss recent theoretical and observational advances in disks
@@ -16,10 +15,10 @@ event_all_day: true
 authors:
 - me
 tags:
+- Contributed Talk
 - Circumbinary Disks
 - Dust Dynamics
 - Planet Formation
-- Contributed Talk
 featured: false
 image:
   caption: ''

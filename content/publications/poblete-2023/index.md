@@ -7,10 +7,10 @@ title: Self-gravity of debris discs can strongly change the outcomes of interact
 # If you created a profile for a user (e.g. the default `admin` user at `content/authors/admin/`), 
 # write the username (folder name) here, and it will be replaced with their full name and linked to their profile.
 authors:
-- Pedro P. Poblete
-- Torsten Löhne
-- Tim D. Pearce
-- Antranik A. Sefilian
+  - Pedro P. Poblete
+  - Torsten Löhne
+  - Tim D. Pearce
+  - Antranik A. Sefilian
 
 # Author notes (such as 'Equal Contribution')
 # A YAML list of notes for each author in the above `authors` list
@@ -24,13 +24,11 @@ publishDate: '2026-11-30T11:46:04.477017Z'
 # Publication type.
 # A single CSL publication type but formatted as a YAML list (for Hugo requirements).
 publication_types:
-- article-journal
+  - article-journal
 
 # Publication name and optional abbreviated publication name.
-publication: '*mnras*'
+publication: '*MNRAS*'
 publication_short: ''
-
-doi: 10.1093/mnras/stad2827
 
 abstract: ''
 
@@ -38,13 +36,13 @@ abstract: ''
 summary: ''
 
 tags:
-- 'methods: numerical'
-- 'planets and satellites: dynamical evolution and stability'
-- 'planets and satellites: fundamental parameters'
-- planet-disc interactions
-- circumstellar matter
-- Astrophysics - Earth and Planetary Astrophysics
-- Astrophysics - Solar and Stellar Astrophysics
+  - 'methods: numerical'
+  - 'planets and satellites: dynamical evolution and stability'
+  - 'planets and satellites: fundamental parameters'
+  - planet-disc interactions
+  - circumstellar matter
+  - Astrophysics - Earth and Planetary Astrophysics
+  - Astrophysics - Solar and Stellar Astrophysics
 
 # Display this page in a list of Featured pages?
 featured: false
@@ -78,8 +76,9 @@ image:
 #   Otherwise, set `projects: []`.
 projects: []
 links:
-- name: arXiv
-  url: https://arxiv.org/abs/2309.06994
+  - name: arXiv
+    url: https://arxiv.org/abs/2309.06994
+hugoblox:
+  ids:
+    doi: 10.1093/mnras/stad2827
 ---
-
-Add the **full text** or **supplementary notes** for the publication here using Markdown formatting.

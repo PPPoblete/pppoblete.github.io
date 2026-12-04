@@ -34,7 +34,7 @@ hugoblox:
   # ────────────────────────────────────────────────────────────────────────────
   theme:
     # Mode: 'light', 'dark', or 'system' (follows OS preference)
-    mode: system
+    mode: dark
     # Theme pack: name from data/themes/ or { light: "x", dark: "y" } for mix-and-match
     pack: "retro"
     # Optional: Override theme pack colors
@@ -60,9 +60,15 @@ hugoblox:
   # TYPOGRAPHY
   # Font and text sizing
   # ────────────────────────────────────────────────────────────────────────────
-  typography:
+  # typography:
     # Theme pack: name from data/fonts/
-    pack: "academic"
+    # pack: "academic"
+  typography:
+  pack: modern
+  families:
+    heading: "Inter"
+    body: "Inter"
+    nav: "Inter"
 
   # ────────────────────────────────────────────────────────────────────────────
   # LAYOUT

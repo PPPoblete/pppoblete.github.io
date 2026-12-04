@@ -1,0 +1,23 @@
+{{ $item := .item }}
+{{ $config := .config }}
+{{ $link := $item.RelPermalink }}
+{{ $target := "" }}
+{{ with $item.Params.external_link }}{{ $link = . }}{{ $target = `target="_blank" rel="noopener"` }}{{ end }}
+{{ $showDate := true }}{{ if isset $config "show_date" }}{{ $showDate = $config.show_date }}{{ end }}
+{{ $showReadMore := false }}{{ if isset $config "show_read_more" }}{{ $showReadMore = $config.show_read_more }}{{ end }}
+{{ $showReadTime := false }}{{ if isset $config "show_read_time" }}{{ $showReadTime = $config.show_read_time }}{{ end }}
+{{ $fill := false }}{{ if isset $config "fill_image" }}{{ $fill = $config.fill_image }}{{ end }}
+<article class="border-b border-zinc-200 dark:border-zinc-800 pb-5" style="display:flex;flex-wrap:wrap;align-items:center;gap:1.25rem;">
+{{ with partial "functions/get_featured_image.html" $item }}
+<a href="{{ $link }}" {{ $target | safeHTMLAttr }} style="display:block;flex:0 1 360px;min-width:0;max-width:100%;"><img src="{{ .RelPermalink }}" alt="{{ $item.Title | plainify }}" loading="lazy" decoding="async" style="width:100%;height:auto;display:block;{{ if $fill }}aspect-ratio:16/9;object-fit:cover;{{ end }}" class="rounded-lg"></a>
+{{ end }}
+<div style="flex:1 1 260px;min-width:0;" class="space-y-2">
+<h3 class="text-lg font-semibold"><a class="hover:underline" href="{{ $link }}" {{ $target | safeHTMLAttr }}>{{ $item.Title }}</a></h3>
+{{ if $showDate }}<div class="text-sm text-zinc-500 dark:text-zinc-400">{{ if eq $item.Type "events" }}{{ partial "functions/get_event_dates" $item }}{{ else }}{{ $item.Date | time.Format (site.Params.hugoblox.locale.date_format | default "Jan 2, 2006") }}{{ end }}</div>{{ end }}
+{{ with $item.Params.event_name }}<div class="text-sm font-medium">{{ . }}</div>{{ end }}
+{{ with $item.Params.location }}<div class="text-sm text-zinc-500 dark:text-zinc-400">{{ . }}</div>{{ end }}
+{{ with partial "functions/get_summary" $item }}<p class="text-sm text-zinc-600 dark:text-zinc-400">{{ . | plainify | htmlUnescape }}</p>{{ end }}
+{{ if $showReadTime }}<div class="text-sm text-zinc-500">{{ (div (add (countwords ($item.Content | plainify)) 199) 200) | default 1 }} {{ i18n "minute_read" }}</div>{{ end }}
+{{ if $showReadMore }}<a class="text-sm text-primary-500 hover:underline" href="{{ $link }}" {{ $target | safeHTMLAttr }}>{{ i18n "read_more" | default "Read more" }}</a>{{ end }}
+</div>
+</article>

@@ -7,14 +7,14 @@ title: 'Long Live the Disk: Lifetimes of Protoplanetary Disks in Hierarchical Tr
 # If you created a profile for a user (e.g. the default `admin` user at `content/authors/admin/`), 
 # write the username (folder name) here, and it will be replaced with their full name and linked to their profile.
 authors:
-- Marı́a Paula Ronco
-- Octavio M. Guilera
-- Jorge Cuadra
-- Marcelo M. Miller Bertolami
-- Nicolás Cuello
-- Camilo Fontecilla
-- Pedro Poblete
-- Amelia Bayo
+  - Marı́a Paula Ronco
+  - Octavio M. Guilera
+  - Jorge Cuadra
+  - Marcelo M. Miller Bertolami
+  - Nicolás Cuello
+  - Camilo Fontecilla
+  - Pedro Poblete
+  - Amelia Bayo
 
 # Author notes (such as 'Equal Contribution')
 # A YAML list of notes for each author in the above `authors` list
@@ -28,13 +28,11 @@ publishDate: '2026-11-30T11:46:04.492447Z'
 # Publication type.
 # A single CSL publication type but formatted as a YAML list (for Hugo requirements).
 publication_types:
-- article-journal
+  - article-journal
 
 # Publication name and optional abbreviated publication name.
-publication: '*apj*'
+publication: '*APJ*'
 publication_short: ''
-
-doi: 10.3847/1538-4357/ac0438
 
 abstract: ''
 
@@ -42,9 +40,9 @@ abstract: ''
 summary: ''
 
 tags:
-- Protoplanetary disks
-- Astrophysics - Earth and Planetary Astrophysics
-- Astrophysics - Solar and Stellar Astrophysics
+  - Protoplanetary disks
+  - Astrophysics - Earth and Planetary Astrophysics
+  - Astrophysics - Solar and Stellar Astrophysics
 
 # Display this page in a list of Featured pages?
 featured: false
@@ -78,8 +76,9 @@ image:
 #   Otherwise, set `projects: []`.
 projects: []
 links:
-- name: arXiv
-  url: https://arxiv.org/abs/2105.09410
+  - name: arXiv
+    url: https://arxiv.org/abs/2105.09410
+hugoblox:
+  ids:
+    doi: 10.3847/1538-4357/ac0438
 ---
-
-Add the **full text** or **supplementary notes** for the publication here using Markdown formatting.
